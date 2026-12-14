@@ -2,7 +2,7 @@
 
 Migration du projet Maven monolithique [`slamalotfi/univ`](https://github.com/slamalotfi/univ) vers **six applications Spring Boot autonomes**, conteneurisées avec Docker et orchestrées avec Docker Compose (TD n°1), puis déployées sur Kubernetes / Minikube (TD n°2).
 
-- Dépôt GitHub : `https://github.com/dinaaak18/univ-microservices`
+- Dépôt GitHub : `https://github.com/dinaaak18/tp_microservices`
 - Images Docker Hub : `https://hub.docker.com/u/dinaaak`
 
 ## Architecture
