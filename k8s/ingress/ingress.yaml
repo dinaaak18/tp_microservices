@@ -1,0 +1,18 @@
+# Point d'entrée HTTP du cluster : toutes les requêtes vers univ.local -> gateway-service
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: univ-ingress
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: univ.local
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: gateway-service
+                port:
+                  number: 9000

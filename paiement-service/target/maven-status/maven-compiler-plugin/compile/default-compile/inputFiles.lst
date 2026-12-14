@@ -1,0 +1,12 @@
+/Users/mac/Downloads/Lab/univ-microservices/paiement-service/src/main/java/com/ecommerce/univ/paiement/PaiementApplication.java
+/Users/mac/Downloads/Lab/univ-microservices/paiement-service/src/main/java/com/ecommerce/univ/paiement/client/CommandeClient.java
+/Users/mac/Downloads/Lab/univ-microservices/paiement-service/src/main/java/com/ecommerce/univ/paiement/controller/PaiementController.java
+/Users/mac/Downloads/Lab/univ-microservices/paiement-service/src/main/java/com/ecommerce/univ/paiement/domain/Paiement.java
+/Users/mac/Downloads/Lab/univ-microservices/paiement-service/src/main/java/com/ecommerce/univ/paiement/dto/CommandeDTO.java
+/Users/mac/Downloads/Lab/univ-microservices/paiement-service/src/main/java/com/ecommerce/univ/paiement/dto/PaiementMapper.java
+/Users/mac/Downloads/Lab/univ-microservices/paiement-service/src/main/java/com/ecommerce/univ/paiement/dto/PaiementRequestDTO.java
+/Users/mac/Downloads/Lab/univ-microservices/paiement-service/src/main/java/com/ecommerce/univ/paiement/dto/PaiementResponseDTO.java
+/Users/mac/Downloads/Lab/univ-microservices/paiement-service/src/main/java/com/ecommerce/univ/paiement/exception/GlobalExceptionHandlerPaiment.java
+/Users/mac/Downloads/Lab/univ-microservices/paiement-service/src/main/java/com/ecommerce/univ/paiement/exception/ResourceNotFoundException.java
+/Users/mac/Downloads/Lab/univ-microservices/paiement-service/src/main/java/com/ecommerce/univ/paiement/repository/PaiementRepository.java
+/Users/mac/Downloads/Lab/univ-microservices/paiement-service/src/main/java/com/ecommerce/univ/paiement/service/PaiementService.java

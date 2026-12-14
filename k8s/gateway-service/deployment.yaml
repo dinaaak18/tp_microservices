@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway-service
+  labels:
+    app: gateway-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gateway-service           # doit correspondre aux labels du template
+  template:
+    metadata:
+      labels:
+        app: gateway-service
+    spec:
+      initContainers:
+        - name: wait-dependencies
+          image: gateway-service:1.0
+          imagePullPolicy: Never
+          command: ["bash", "-c", "until curl -sf http://config-service:8888/actuator/health >/dev/null && curl -sf http://discovery-service:8761/actuator/health >/dev/null; do echo 'attente des dependances...'; sleep 3; done"]
+      containers:
+        - name: gateway-service
+          image: gateway-service:1.0
+          imagePullPolicy: Never    # image chargée avec "minikube image load"
+          ports:
+            - containerPort: 9000
+          envFrom:
+            - configMapRef:
+                name: app-config
+          startupProbe:              # laisse jusqu'à 3 min au démarrage de la JVM
+            httpGet: {path: /actuator/health/liveness, port: 9000}
+            periodSeconds: 5
+            failureThreshold: 36
+          livenessProbe:             # l'application répond-elle ? sinon redémarrage
+            httpGet: {path: /actuator/health/liveness, port: 9000}
+            periodSeconds: 10
+            failureThreshold: 3
+          readinessProbe:            # peut-elle recevoir du trafic ? sinon retirée du Service
+            httpGet: {path: /actuator/health/readiness, port: 9000}
+            periodSeconds: 10
+            failureThreshold: 3
+          resources:
+            requests:
+              memory: 384Mi
+              cpu: 100m
+            limits:
+              memory: 512Mi

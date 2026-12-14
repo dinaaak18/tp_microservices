@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: config-service               # nom DNS interne : config-service:8888
+spec:
+  type: ClusterIP
+  selector:
+    app: config-service
+  ports:
+    - port: 8888
+      targetPort: 8888

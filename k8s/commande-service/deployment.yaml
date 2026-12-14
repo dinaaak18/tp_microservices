@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: commande-service
+  labels:
+    app: commande-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: commande-service           # doit correspondre aux labels du template
+  template:
+    metadata:
+      labels:
+        app: commande-service
+    spec:
+      initContainers:
+        - name: wait-dependencies
+          image: commande-service:1.0
+          imagePullPolicy: Never
+          command: ["bash", "-c", "until curl -sf http://config-service:8888/actuator/health >/dev/null && curl -sf http://discovery-service:8761/actuator/health >/dev/null && (echo > /dev/tcp/commande-db/5432) 2>/dev/null; do echo 'attente des dependances...'; sleep 3; done"]
+      containers:
+        - name: commande-service
+          image: commande-service:1.0
+          imagePullPolicy: Never    # image chargée avec "minikube image load"
+          ports:
+            - containerPort: 8082
+          envFrom:
+            - configMapRef:
+                name: app-config
+          env:
+            - name: DB_URL
+              value: jdbc:postgresql://commande-db:5432/commande_db
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: db-secret, key: DB_PASSWORD}
+          startupProbe:              # laisse jusqu'à 3 min au démarrage de la JVM
+            httpGet: {path: /actuator/health/liveness, port: 8082}
+            periodSeconds: 5
+            failureThreshold: 36
+          livenessProbe:             # l'application répond-elle ? sinon redémarrage
+            httpGet: {path: /actuator/health/liveness, port: 8082}
+            periodSeconds: 10
+            failureThreshold: 3
+          readinessProbe:            # peut-elle recevoir du trafic ? sinon retirée du Service
+            httpGet: {path: /actuator/health/readiness, port: 8082}
+            periodSeconds: 10
+            failureThreshold: 3
+          resources:
+            requests:
+              memory: 384Mi
+              cpu: 100m
+            limits:
+              memory: 512Mi

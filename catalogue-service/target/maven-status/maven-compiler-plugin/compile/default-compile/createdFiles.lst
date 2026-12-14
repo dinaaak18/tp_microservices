@@ -1,0 +1,10 @@
+com/ecommerce/univ/catalogue/controller/ProduitController.class
+com/ecommerce/univ/catalogue/service/ProduitService.class
+com/ecommerce/univ/catalogue/domain/Produit.class
+com/ecommerce/univ/catalogue/exception/ResourceNotFoundException.class
+com/ecommerce/univ/catalogue/exception/GlobalExceptionHandler.class
+com/ecommerce/univ/catalogue/dto/ProduitRequestDTO.class
+com/ecommerce/univ/catalogue/dto/ProduitResponseDTO.class
+com/ecommerce/univ/catalogue/repository/ProduitRepository.class
+com/ecommerce/univ/catalogue/CatalogueApplication.class
+com/ecommerce/univ/catalogue/dto/ProduitMapper.class

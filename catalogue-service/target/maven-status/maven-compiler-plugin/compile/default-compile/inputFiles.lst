@@ -1,0 +1,10 @@
+/Users/mac/Downloads/Lab/univ-microservices/catalogue-service/src/main/java/com/ecommerce/univ/catalogue/CatalogueApplication.java
+/Users/mac/Downloads/Lab/univ-microservices/catalogue-service/src/main/java/com/ecommerce/univ/catalogue/controller/ProduitController.java
+/Users/mac/Downloads/Lab/univ-microservices/catalogue-service/src/main/java/com/ecommerce/univ/catalogue/domain/Produit.java
+/Users/mac/Downloads/Lab/univ-microservices/catalogue-service/src/main/java/com/ecommerce/univ/catalogue/dto/ProduitMapper.java
+/Users/mac/Downloads/Lab/univ-microservices/catalogue-service/src/main/java/com/ecommerce/univ/catalogue/dto/ProduitRequestDTO.java
+/Users/mac/Downloads/Lab/univ-microservices/catalogue-service/src/main/java/com/ecommerce/univ/catalogue/dto/ProduitResponseDTO.java
+/Users/mac/Downloads/Lab/univ-microservices/catalogue-service/src/main/java/com/ecommerce/univ/catalogue/exception/GlobalExceptionHandler.java
+/Users/mac/Downloads/Lab/univ-microservices/catalogue-service/src/main/java/com/ecommerce/univ/catalogue/exception/ResourceNotFoundException.java
+/Users/mac/Downloads/Lab/univ-microservices/catalogue-service/src/main/java/com/ecommerce/univ/catalogue/repository/ProduitRepository.java
+/Users/mac/Downloads/Lab/univ-microservices/catalogue-service/src/main/java/com/ecommerce/univ/catalogue/service/ProduitService.java

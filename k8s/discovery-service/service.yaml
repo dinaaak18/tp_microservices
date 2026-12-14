@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: discovery-service               # nom DNS interne : discovery-service:8761
+spec:
+  type: ClusterIP
+  selector:
+    app: discovery-service
+  ports:
+    - port: 8761
+      targetPort: 8761

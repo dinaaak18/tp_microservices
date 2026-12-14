@@ -1,0 +1,13 @@
+# Paramètres non sensibles communs aux services métier et à la gateway.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+data:
+  SPRING_PROFILES_ACTIVE: kubernetes
+  CONFIG_URL: http://config-service:8888
+  EUREKA_URL: http://discovery-service:8761/eureka/
+  EUREKA_INSTANCE_PREFERIPADDRESS: "true"
+  DB_USER: postgres
+  # JVM sobre : tas = 60 % de la limite mémoire, GC série, démarrage rapide
+  JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=60 -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Xss512k"

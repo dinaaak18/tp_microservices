@@ -1,0 +1,16 @@
+com/ecommerce/univ/commande/domain/Commande.class
+com/ecommerce/univ/commande/domain/LigneCommande.class
+com/ecommerce/univ/commande/domain/Commande$StatutCommande.class
+com/ecommerce/univ/commande/dto/CommandeResponseDTO.class
+com/ecommerce/univ/commande/CommandeApplication.class
+com/ecommerce/univ/commande/exception/GlobalExceptionHandlerCommande.class
+com/ecommerce/univ/commande/dto/LigneCommandeResponseDTO.class
+com/ecommerce/univ/commande/repository/CommandeRepository.class
+com/ecommerce/univ/commande/dto/LigneCommandeRequestDTO.class
+com/ecommerce/univ/commande/exception/ResourceNotFoundException.class
+com/ecommerce/univ/commande/dto/CommandeMapper.class
+com/ecommerce/univ/commande/dto/ProduitDTO.class
+com/ecommerce/univ/commande/dto/CommandeRequestDTO.class
+com/ecommerce/univ/commande/controller/CommandeController.class
+com/ecommerce/univ/commande/service/CommandeService.class
+com/ecommerce/univ/commande/client/CatalogueClient.class

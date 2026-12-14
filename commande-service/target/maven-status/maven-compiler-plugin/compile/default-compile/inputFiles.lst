@@ -1,0 +1,15 @@
+/Users/mac/Downloads/Lab/univ-microservices/commande-service/src/main/java/com/ecommerce/univ/commande/CommandeApplication.java
+/Users/mac/Downloads/Lab/univ-microservices/commande-service/src/main/java/com/ecommerce/univ/commande/client/CatalogueClient.java
+/Users/mac/Downloads/Lab/univ-microservices/commande-service/src/main/java/com/ecommerce/univ/commande/controller/CommandeController.java
+/Users/mac/Downloads/Lab/univ-microservices/commande-service/src/main/java/com/ecommerce/univ/commande/domain/Commande.java
+/Users/mac/Downloads/Lab/univ-microservices/commande-service/src/main/java/com/ecommerce/univ/commande/domain/LigneCommande.java
+/Users/mac/Downloads/Lab/univ-microservices/commande-service/src/main/java/com/ecommerce/univ/commande/dto/CommandeMapper.java
+/Users/mac/Downloads/Lab/univ-microservices/commande-service/src/main/java/com/ecommerce/univ/commande/dto/CommandeRequestDTO.java
+/Users/mac/Downloads/Lab/univ-microservices/commande-service/src/main/java/com/ecommerce/univ/commande/dto/CommandeResponseDTO.java
+/Users/mac/Downloads/Lab/univ-microservices/commande-service/src/main/java/com/ecommerce/univ/commande/dto/LigneCommandeRequestDTO.java
+/Users/mac/Downloads/Lab/univ-microservices/commande-service/src/main/java/com/ecommerce/univ/commande/dto/LigneCommandeResponseDTO.java
+/Users/mac/Downloads/Lab/univ-microservices/commande-service/src/main/java/com/ecommerce/univ/commande/dto/ProduitDTO.java
+/Users/mac/Downloads/Lab/univ-microservices/commande-service/src/main/java/com/ecommerce/univ/commande/exception/GlobalExceptionHandlerCommande.java
+/Users/mac/Downloads/Lab/univ-microservices/commande-service/src/main/java/com/ecommerce/univ/commande/exception/ResourceNotFoundException.java
+/Users/mac/Downloads/Lab/univ-microservices/commande-service/src/main/java/com/ecommerce/univ/commande/repository/CommandeRepository.java
+/Users/mac/Downloads/Lab/univ-microservices/commande-service/src/main/java/com/ecommerce/univ/commande/service/CommandeService.java

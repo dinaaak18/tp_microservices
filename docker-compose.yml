@@ -1,0 +1,103 @@
+x-health: &health
+  interval: 10s
+  timeout: 5s
+  retries: 15
+  start_period: 20s
+
+x-env: &env
+  CONFIG_URL: http://config-service:8888
+  EUREKA_URL: http://discovery-service:8761/eureka/
+  EUREKA_INSTANCE_PREFERIPADDRESS: "true"
+  DB_PASSWORD: ${DB_PASSWORD}
+
+x-db: &db
+  image: postgres:17
+  healthcheck:
+    <<: *health
+    test: ["CMD-SHELL", "pg_isready -U postgres -d $$POSTGRES_DB"]
+
+x-ready: &ready
+  condition: service_healthy
+
+services:
+  discovery-service:
+    build: ./discovery-service
+    image: discovery-service:1.0
+    ports: ["8761:8761"]
+    healthcheck:
+      <<: *health
+      test: ["CMD", "curl", "-f", "http://localhost:8761/actuator/health"]
+
+  config-service:
+    build: ./config-service
+    image: config-service:1.0
+    ports: ["8888:8888"]
+    healthcheck:
+      <<: *health
+      test: ["CMD", "curl", "-f", "http://localhost:8888/actuator/health"]
+
+  catalogue-db:
+    <<: *db
+    environment: {POSTGRES_DB: catalogue_db, POSTGRES_PASSWORD: "${DB_PASSWORD}"}
+    volumes: ["catalogue-data:/var/lib/postgresql/data"]
+
+  commande-db:
+    <<: *db
+    environment: {POSTGRES_DB: commande_db, POSTGRES_PASSWORD: "${DB_PASSWORD}"}
+    volumes: ["commande-data:/var/lib/postgresql/data"]
+
+  paiement-db:
+    <<: *db
+    environment: {POSTGRES_DB: paiement_db, POSTGRES_PASSWORD: "${DB_PASSWORD}"}
+    volumes: ["paiement-data:/var/lib/postgresql/data"]
+
+  catalogue-service:
+    build: ./catalogue-service
+    image: catalogue-service:1.0
+    ports: ["8081:8081"]
+    environment:
+      <<: *env
+      DB_URL: jdbc:postgresql://catalogue-db:5432/catalogue_db
+    depends_on: {discovery-service: *ready, config-service: *ready, catalogue-db: *ready}
+    healthcheck:
+      <<: *health
+      test: ["CMD", "curl", "-f", "http://localhost:8081/actuator/health"]
+
+  commande-service:
+    build: ./commande-service
+    image: commande-service:1.0
+    ports: ["8082:8082"]
+    environment:
+      <<: *env
+      DB_URL: jdbc:postgresql://commande-db:5432/commande_db
+    depends_on: {discovery-service: *ready, config-service: *ready, commande-db: *ready}
+    healthcheck:
+      <<: *health
+      test: ["CMD", "curl", "-f", "http://localhost:8082/actuator/health"]
+
+  paiement-service:
+    build: ./paiement-service
+    image: paiement-service:1.0
+    ports: ["8083:8083"]
+    environment:
+      <<: *env
+      DB_URL: jdbc:postgresql://paiement-db:5432/paiement_db
+    depends_on: {discovery-service: *ready, config-service: *ready, paiement-db: *ready}
+    healthcheck:
+      <<: *health
+      test: ["CMD", "curl", "-f", "http://localhost:8083/actuator/health"]
+
+  gateway-service:
+    build: ./gateway-service
+    image: gateway-service:1.0
+    ports: ["9000:9000"]
+    environment: *env
+    depends_on: {discovery-service: *ready, config-service: *ready}
+    healthcheck:
+      <<: *health
+      test: ["CMD", "curl", "-f", "http://localhost:9000/actuator/health"]
+
+volumes:
+  catalogue-data:
+  commande-data:
+  paiement-data:
